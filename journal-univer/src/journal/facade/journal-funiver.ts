@@ -217,9 +217,9 @@ export class JFUniver extends FUniver {
     },
   };
    */
-  // showMessage(options: IMessageProps): FUniver {
-  //   return super.showMessage(options);
-  // }
+  showMessage(options: IMessageProps): FUniver {
+    return super.showMessage(options);
+  }
 
   debug(...args: any): void {
     if (this.logType === "univer") {
