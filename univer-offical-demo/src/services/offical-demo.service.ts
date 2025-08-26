@@ -407,7 +407,7 @@ export default class OfficalDemoService
     }
 
     let notification = this._notificationService.show(opts);
-    // “通知”连续探出会彼此覆盖
+    // “通知”连续弹出会彼此覆盖
     // let notification2 = this._notificationService.show(opts);
     // 没有以下函数
     // let notification  = univerAPI.showNotifiction(opts);
@@ -421,7 +421,7 @@ export default class OfficalDemoService
    */
   private readonly _messageProps: IMessageProps = {
     id: MESSAGE_OFFICAL_DEMO,
-    content: "message.con\ntent",
+    content: "message.content",
     /** 'success' | 'info' | 'warning' | 'error' | 'loading' */
     type: MessageType.Success,
     /** 持续时间 */

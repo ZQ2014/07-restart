@@ -1,4 +1,7 @@
-import { UniverSheetsCorePreset } from "@univerjs/preset-sheets-core";
+import {
+  IMessageService,
+  UniverSheetsCorePreset,
+} from "@univerjs/preset-sheets-core";
 import UniverPresetSheetsCoreZhCN from "@univerjs/preset-sheets-core/locales/zh-CN";
 import { UniverSheetsFilterPreset } from "@univerjs/preset-sheets-filter";
 import UniverPresetSheetsFilterZhCN from "@univerjs/preset-sheets-filter/locales/zh-CN";
@@ -35,6 +38,7 @@ import {
   LocaleType,
   LogLevel,
   mergeLocales,
+  MessageType,
 } from "@univerjs/presets";
 
 // 引入自定义插件
@@ -52,9 +56,9 @@ import "@univerjs/preset-sheets-table/lib/index.css";
 import "@univerjs/sheets-crosshair-highlight/lib/index.css";
 import "@univerjs/sheets-zen-editor/lib/index.css";
 import "@univerjs/uniscript/lib/index.css";
+import { JFUniver as JournalFUniver } from "./journal/facade/journal-funiver";
 
 // import { WORKBOOK_DATA } from "./data";
-import "./style.css";
 
 export const { univer, univerAPI } = createUniver({
   locale: LocaleType.ZH_CN,
@@ -124,10 +128,47 @@ export const { univer, univerAPI } = createUniver({
   ],
 });
 
-const fWorkbookEmpty = univerAPI.createWorkbook({});
+export const juniverAPI = new JournalFUniver(univer);
+
+const fWorkbookEmpty = juniverAPI.createWorkbook({});
+
+// juniverAPI.error("error test");
+
+// juniverAPI.openConfirm({
+//   id: "CONFIRM_OFFICAL_DEMO",
+//   title: { title: "header.title" },
+//   children: { title: "children.title" },
+//   onConfirm: (result?: Record<string, any>) => {
+//     juniverAPI.closeConfirm("CONFIRM_OFFICAL_DEMO");
+//   },
+//   onClose: (result?: Record<string, any>) => {
+//     juniverAPI.closeConfirm("CONFIRM_OFFICAL_DEMO");
+//   },
+// });
+
+//TODO 此处Message测试未通过，待验证
+// juniverAPI.showMessage({
+//   content: "Success",
+//   type: MessageType.Success,
+//   duration: 3000,
+// });
+// juniverAPI.get(IMessageService).show({
+//   id: "MESSAGE_OFFICAL_DEMO",
+//   content: "Success",
+//   type: MessageType.Success,
+//   duration: 3000,
+// });
+
+//TODO 异步加载用户数据
+// (async () => {
+//   const initData: Partial<IWorkbookData> =
+//     await ServerDataService.getInitWorkbookData();
+
+//   fWorkbookEmpty.setWorkbookData(initData);
+// })();
 
 //请求用户初始化数据WORKBOOK_DATA
-// const fWorkbookUserData = univerAPI.createWorkbook(WORKBOOK_DATA});
+// const fWorkbookUserData = juniverAPI.createWorkbook(WORKBOOK_DATA});
 // const univerInstanceService = univer
 //   .__getInjector()
 //   .get(IUniverInstanceService);
